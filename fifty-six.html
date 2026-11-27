@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Bree+Serif&display=swap" rel="stylesheet">
 
-   <style>
+  <style>
     body {
       font-family: 'Alegreya', serif;
       margin: 1rem;
@@ -23,7 +23,7 @@
       padding: 0 1rem;
     }
 
-    /* Poem columns wrapper (centered with nav offset) */
+    /* Two columns (centered with nav offset) */
     .columns-wrapper {
       display: flex;
       justify-content: center;
@@ -43,28 +43,16 @@
       margin-bottom: 0.5rem;
     }
 
-    .columns-wrapper p {
+    .columns-wrapper p.reflection-text {
+      text-align: justify;
       white-space: pre-wrap;
-    }
-
-    /* Reflection wrapper: fully centered, no nav offset */
-    .reflection-columns {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
-      margin-left: 0; 
-    }
-
-    .reflection-columns > div {
-      max-width: 400px;
-      flex: 1;
+      margin-top: 0;
     }
 
     .lieu-date {
       text-align: center;
       font-style: italic;
-      margin: 2rem 0;
+      margin: 2rem 0 2rem 175px; /* same nav offset as the columns */
     }
 
     button {
@@ -93,42 +81,16 @@
       transform: scale(1.02);
     }
 
-    /* Language toggle buttons - slightly more compact */
+    /* Mobile-only language toggle buttons */
     .lang-toggle {
       padding: 0.4rem 1.3rem;
       font-size: 0.9rem;
     }
 
-    #reflection {
-      display: none; /* hidden by default */
-    }
-
-    #reflection p {
-      text-align: justify;
-      white-space: pre-wrap;
-    }
-
-    hr {
-      margin: 2rem 0 1rem;
-      border: 0;
-      border-top: 1px solid #ccc;
-    }
-
-    .comments-wrapper {
-      max-width: 700px;
-      margin: 2rem auto;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-    }
-
-    /* Mobile-only language toggle buttons */
-    .lang-toggle {
-      display: none;
-    }
-
     @media (max-width: 600px) {
-      .columns-wrapper {
-        margin-left: 0; /* remove nav offset */
+      .columns-wrapper,
+      .lieu-date {
+        margin-left: 0;
       }
 
       .lang-toggle {
@@ -145,16 +107,16 @@
         border-radius: 18px;
       }
 
-      #poem-fr { display: none; }
-      #poem-en { display: block; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
+      /* English shown by default on mobile */
+      #col-fr { display: none; }
+      #col-en { display: block; }
+
+      body.show-fr #col-fr { display: block; }
+      body.show-fr #col-en { display: none; }
     }
 
     @media (min-width: 601px) {
       .lang-toggle { display: none; }
-      #reflection { display: none; } 
-      #reflection-fr, #reflection-en { display: none; }
     }
   </style>
 </head>
@@ -165,72 +127,16 @@
     <!-- Mobile toggle button (top) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
 
-    <!-- Poems -->
-    <div class="columns-wrapper" id="poem-top">
-      <div id="poem-fr">
+    <!-- Titles + Reflections -->
+    <div class="columns-wrapper" id="reflections-top">
+      <div id="col-fr">
         <p class="title">Cinquante-six</p>
-        <p>
-Dans l'été de ma vie, je sens l'automne
-s'approcher
-Dans l'été de ma vie, la solitude
-brille
-Dans l'été de ma vie, le bonheur
-se reforme
-
-C'est l'approche de l'automne
-mais la chaleur estivale frôle encore
-force suffisante
-force attachante
-force transformante
-force migrante
-
-Une chance de plus
-pour me replanter
-me nourrir
-me désaltérer
-me déraciner de nouveau
-des vieilles habitudes 
-
-Qu’un automne soutenu,
-cette ‘saison des brumes 
-et des fruits mûrs’,
-porte ses fruits
-Sur ce sol nouveau.
-
-        </p>
+        <p class="reflection-text"><em>Cinquante-six</em> joue avec la métaphore saisonnière pour évoquer la temporalité d’une vie humaine.  Le sentiment de s’approcher de l’automne de sa vie dans ce context est vu moins comme un déclin qu'une maturation portée par l'expérience vécue. La notion de « force », déclinée en quatre avatars, confère à la chaleur estivale une qualité dynamique : un élan qui traverse, attache, transforme et migre. La citation, « Season of mists and mellow fruitfulness », de Keats, poète romantique britannique, inscrit cette transition dans une lignée poétique ancienne. Finalement, chaque passage de saison offre la possibilité de se déraciner consciemment pour se replanter en sol nouveau.</p>
       </div>
 
-      <div id="poem-en">
+      <div id="col-en">
         <p class="title">Fifty-Six</p>
-        <p>
-In the summer of my life, I feel autumn
-drawing near
-In the summer of my life, solitude
-shines
-In the summer of my life, happiness
-re-forms
-
-Autumn approaches
-but summer's warmth still lingers —
-a strength that's sufficient
-a strength that endures
-a strength that transforms
-a strength that migrates
-
-One more chance
-to replant myself
-to nourish myself
-to drink deeply
-to uproot myself yet again
-from old habits
-
-Let a robust autumn,
-that ‘season of mists 
-and mellow fruitfulness,’
-bear its fruit
-upon this new soil.
-
-        </p>
+        <p class="reflection-text"><em>Fifty-Six</em> plays with the seasonal metaphor to evoke not decline but maturation borne of lived experience. The repetition of the opening line anchors the poem in a still-luminous present and suggests shifting states that continually recompose themselves. The notion of “strength,” in four different avatars, grants summer's warmth a dynamic quality: it is a force that traverses, attaches, transforms, and migrates. The citation of the British Romantic poet Keats —"Season of mists and mellow fruitfulness"— inscribes this transition within a broader poetic lineage. Ultimately, any seasonal passage offers the opportunity for mindful uprooting and replanting in new soil.</p>
       </div>
     </div>
 
@@ -240,108 +146,29 @@ upon this new soil.
       <p>le 07 avril 2025 | 07 April 2025</p>
     </div>
 
-    <!-- Mobile toggle button (after poem & location/date) -->
+    <!-- Mobile toggle button (bottom) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
-
-    <!-- Reflection toggle button -->
-    
-    <button onclick="toggleReflection()">Réflexions / Reflections</button>
-
-    <hr>
-
-    <!-- Reflections -->
-    <div id="reflection" class="reflection-columns">
-      <div id="reflection-fr">
-        <p>
-<em>Cinquante-six</em> joue avec la métaphore saisonnière pour évoquer la temporalité d’une vie humaine.  Le sentiment de s’approcher de l’automne de sa vie dans ce context est vu moins comme un déclin qu'une maturation portée par l'expérience vécue. La notion de « force », déclinée en quatre avatars, confère à la chaleur estivale une qualité dynamique : un élan qui traverse, attache, transforme et migre. La citation, « Season of mists and mellow fruitfulness », de Keats, poète romantique britannique, inscrit cette transition dans une lignée poétique ancienne. Finalement, chaque passage de saison offre la possibilité de se déraciner consciemment pour se replanter en sol nouveau. </p>
-      </div>
-      <div id="reflection-en">
-        <p>
-<em>Fifty-Six</em> plays with the seasonal metaphor to evoke not decline but maturation borne of lived experience. The repetition of the opening line anchors the poem in a still-luminous present and suggests shifting states that continually recompose themselves. The notion of “strength,” in four different avatars, grants summer's warmth a dynamic quality: it is a force that traverses, attaches, transforms, and migrates. The citation of the British Romantic poet Keats —"Season of mists and mellow fruitfulness"— inscribes this transition within a broader poetic lineage. Ultimately, any seasonal passage offers the opportunity for mindful uprooting and replanting in new soil. </p>
-      </div>
-    </div>
 
   </div>
 
-  <!-- Disqus -->
   <script>
     let showingEnglish = true;
 
     function toggleLanguage() {
       if (window.innerWidth > 600) return; // desktop unaffected
 
-      const fr = document.getElementById("poem-fr");
-      const en = document.getElementById("poem-en");
-      const reflFr = document.getElementById("reflection-fr");
-      const reflEn = document.getElementById("reflection-en");
-      const buttons = document.querySelectorAll(".lang-toggle");
-
-      if (showingEnglish) {
-        en.style.display = "none";
-        fr.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflEn.style.display = "none";
-          reflFr.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Read in English");
-      } else {
-        fr.style.display = "none";
-        en.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflFr.style.display = "none";
-          reflEn.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Lire en français");
-      }
-
       showingEnglish = !showingEnglish;
-    document.getElementById("poem-top").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.body.classList.toggle("show-fr", !showingEnglish);
 
-    function toggleReflection() {
-      const r = document.getElementById('reflection');
+      document.querySelectorAll(".lang-toggle").forEach(btn => {
+        btn.textContent = showingEnglish ? "Lire en français" : "Read in English";
+      });
 
-      if (r.style.display === 'none' || r.style.display === '') {
-        r.style.display = 'flex';
-        if (window.innerWidth <= 600) {
-          if (showingEnglish) {
-            document.getElementById('reflection-fr').style.display = 'none';
-            document.getElementById('reflection-en').style.display = 'block';
-          } else {
-            document.getElementById('reflection-fr').style.display = 'block';
-            document.getElementById('reflection-en').style.display = 'none';
-          }
-        } else {
-          // desktop: show both
-          document.getElementById('reflection-fr').style.display = 'block';
-          document.getElementById('reflection-en').style.display = 'block';
-        }
-      } else {
-        r.style.display = 'none';
-      }
+      document.getElementById("reflections-top").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
-
-    window.addEventListener("load", () => {
-      if (window.innerWidth <= 600) {
-        document.getElementById("poem-fr").style.display = "none";
-        document.getElementById("poem-en").style.display = "block";
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-        showingEnglish = true;
-        document.querySelectorAll(".lang-toggle").forEach(btn => {
-          btn.textContent = "Lire en français";
-        });
-      } else {
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-      }
-    });
   </script>
-
-  </body>
+</body>
 </html>

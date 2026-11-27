@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Bree+Serif&display=swap" rel="stylesheet">
 
-   <style>
+  <style>
     body {
       font-family: 'Alegreya', serif;
       margin: 1rem;
@@ -23,7 +23,7 @@
       padding: 0 1rem;
     }
 
-    /* Poem columns wrapper (centered with nav offset) */
+    /* Two columns (centered with nav offset) */
     .columns-wrapper {
       display: flex;
       justify-content: center;
@@ -43,28 +43,16 @@
       margin-bottom: 0.5rem;
     }
 
-    .columns-wrapper p {
+    .columns-wrapper p.reflection-text {
+      text-align: justify;
       white-space: pre-wrap;
-    }
-
-    /* Reflection wrapper: fully centered, no nav offset */
-    .reflection-columns {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
-      margin-left: 0; 
-    }
-
-    .reflection-columns > div {
-      max-width: 400px;
-      flex: 1;
+      margin-top: 0;
     }
 
     .lieu-date {
       text-align: center;
       font-style: italic;
-      margin: 2rem 0;
+      margin: 2rem 0 2rem 175px; /* same nav offset as the columns */
     }
 
     button {
@@ -93,42 +81,16 @@
       transform: scale(1.02);
     }
 
-    /* Language toggle buttons - slightly more compact */
+    /* Mobile-only language toggle buttons */
     .lang-toggle {
       padding: 0.4rem 1.3rem;
       font-size: 0.9rem;
     }
 
-    #reflection {
-      display: none; /* hidden by default */
-    }
-
-    #reflection p {
-      text-align: justify;
-      white-space: pre-wrap;
-    }
-
-    hr {
-      margin: 2rem 0 1rem;
-      border: 0;
-      border-top: 1px solid #ccc;
-    }
-
-    .comments-wrapper {
-      max-width: 700px;
-      margin: 2rem auto;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-    }
-
-    /* Mobile-only language toggle buttons */
-    .lang-toggle {
-      display: none;
-    }
-
     @media (max-width: 600px) {
-      .columns-wrapper {
-        margin-left: 0; /* remove nav offset */
+      .columns-wrapper,
+      .lieu-date {
+        margin-left: 0;
       }
 
       .lang-toggle {
@@ -145,16 +107,16 @@
         border-radius: 18px;
       }
 
-      #poem-fr { display: none; }
-      #poem-en { display: block; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
+      /* English shown by default on mobile */
+      #col-fr { display: none; }
+      #col-en { display: block; }
+
+      body.show-fr #col-fr { display: block; }
+      body.show-fr #col-en { display: none; }
     }
 
     @media (min-width: 601px) {
       .lang-toggle { display: none; }
-      #reflection { display: none; } 
-      #reflection-fr, #reflection-en { display: none; }
     }
   </style>
 </head>
@@ -165,74 +127,18 @@
     <!-- Mobile toggle button (top) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
 
-    <!-- Poems -->
-<div class="columns-wrapper" id="poem-top">
-      <div id="poem-fr">
+    <!-- Titles + Reflections -->
+    <div class="columns-wrapper" id="reflections-top">
+      <div id="col-fr">
         <p class="title">Carpe Diem</p>
-        <p>
-Attendre que la Vie commence
-à nouveau
-à l'heure du goûter
-de mon existence
-demande une certaine allégresse
-de l'Être.
-
-Le temps suspendu —
-entre le Grand Midi
-de la Jeunesse
-et l'inévitable
-crépuscule doux —
-brille toujours
-comme pour
-souligner
-une re-naissance
-épelée es-pé-ran-c-e.
-
-Savourer le thé du temps
-avec pleine conscience
-révèle des arômes
-riches
-d'anticipation,
-Et chaque gorgée
-me pousse
-plus loin
-À ne plus
-attendre.
-        </p>
+        <p class="reflection-text">Ce poème met en lumière le moment où l’on réalise que l’on vit en suspension, attendant que la vie commence alors qu’elle se dévoile à tout moment. <em>Carpe Diem</em> ne parle pas de saisir le jour avec urgence ou bravade, mais d’apprendre à reconnaître l’instant présent dans sa douceur et à en faire l’expérience d’une manière non pressée. Le temps y est comparé à un thé que l’on savoure : ni brûlant, ni froid, mais à la température idéale pour en goûter pleinement chaque nuance. L’image de l’« heure du thé » évoque un moment de pause, situé entre le plein midi de la jeunesse et le crépuscule à venir.
+C’est dans les interstices de ce temps et de cet espace que l’attente peut se transformer doucement en renouvellement. En prêtant attention aux gestes simples et aux sensations, ce sentiment de suspension cesse d’être passif et devient un mouvement générateur, où « ne plus attendre » n’est pas une rupture, mais une prise de conscience tranquille et intime, pleinement ancrée dans le présent.</p>
       </div>
 
-      <div id="poem-en">
+      <div id="col-en">
         <p class="title">Carpe Diem</p>
-        <p>
-Waiting for Life to begin
-again
-At the tea time
-of my existence
-demands a certain lightness
-of Being.
-
-Time suspended—
-between the High Noon
-of Youth
-and the inevitable
-dusky sunset—
-shines still bright
-as if to
-highlight
-a re-newal
-spelt h-o-p-e.
-
-Savoring the tea of time
-mindfully
-reveals flavors
-rich
-with anticipation,
-and each sip
-moves me
-further
-To wait
-no more.
-        </p>
+        <p class="reflection-text">This poem highlights the moment when we realize we have been living in suspension, waiting for life to begin, when it is unfolding at every moment. <em>Carpe Diem</em> does not urge us to seize the day with haste or bravado, but to recognize the present moment in its gentleness and to experience it in an unhurried manner. Time is compared to a cup of tea, neither too hot nor too cold, but at the perfect temperature to be fully savored. The image of “tea time” evokes a pause, a quiet moment set between the high noon of youth and the approaching dusk.
+It is within the interstices of this time and space that waiting can quietly transform into renewal. By paying attention to simple gestures and sensations, this feeling of suspension ceases to be passive and becomes a generative movement, where “to wait no more” is not a rupture, but a calm and intimate awakening to being fully present.</p>
       </div>
     </div>
 
@@ -242,112 +148,29 @@ no more.
       <p>le 15 mai 2025 | 15 mai 2025</p>
     </div>
 
-    <!-- Mobile toggle button (after poem & location/date) -->
+    <!-- Mobile toggle button (bottom) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
-
-    <!-- Reflection toggle button -->
-    
-    <button onclick="toggleReflection()">Réflexions / Reflections</button>
-
-    <hr>
-
-    <!-- Reflections -->
-    <div id="reflection" class="reflection-columns">
-      <div id="reflection-fr">
-        <p>
-Ce poème met en lumière le moment où l’on réalise que l’on vit en suspension, attendant que la vie commence alors qu’elle se dévoile à tout moment. <em>Carpe Diem</em> ne parle pas de saisir le jour avec urgence ou bravade, mais d’apprendre à reconnaître l’instant présent dans sa douceur et à en faire l’expérience d’une manière non pressée. Le temps y est comparé à un thé que l’on savoure : ni brûlant, ni froid, mais à la température idéale pour en goûter pleinement chaque nuance. L’image de l’« heure du thé » évoque un moment de pause, situé entre le plein midi de la jeunesse et le crépuscule à venir.
-C’est dans les interstices de ce temps et de cet espace que l’attente peut se transformer doucement en renouvellement. En prêtant attention aux gestes simples et aux sensations, ce sentiment de suspension cesse d’être passif et devient un mouvement générateur, où « ne plus attendre » n’est pas une rupture, mais une prise de conscience tranquille et intime, pleinement ancrée dans le présent.
-        </p>
-      </div>
-      <div id="reflection-en">
-        <p>
-This poem highlights the moment when we realize we have been living in suspension, waiting for life to begin, when it is unfolding at every moment. <em>Carpe Diem</em> does not urge us to seize the day with haste or bravado, but to recognize the present moment in its gentleness and to experience it in an unhurried manner. Time is compared to a cup of tea, neither too hot nor too cold, but at the perfect temperature to be fully savored. The image of “tea time” evokes a pause, a quiet moment set between the high noon of youth and the approaching dusk.
-It is within the interstices of this time and space that waiting can quietly transform into renewal. By paying attention to simple gestures and sensations, this feeling of suspension ceases to be passive and becomes a generative movement, where “to wait no more” is not a rupture, but a calm and intimate awakening to being fully present.
-        </p>
-      </div>
-    </div>
 
   </div>
 
-  <!-- Disqus -->
   <script>
     let showingEnglish = true;
 
     function toggleLanguage() {
       if (window.innerWidth > 600) return; // desktop unaffected
 
-      const fr = document.getElementById("poem-fr");
-      const en = document.getElementById("poem-en");
-      const reflFr = document.getElementById("reflection-fr");
-      const reflEn = document.getElementById("reflection-en");
-      const buttons = document.querySelectorAll(".lang-toggle");
-
-      if (showingEnglish) {
-        en.style.display = "none";
-        fr.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflEn.style.display = "none";
-          reflFr.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Read in English");
-      } else {
-        fr.style.display = "none";
-        en.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflFr.style.display = "none";
-          reflEn.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Lire en français");
-      }
-
       showingEnglish = !showingEnglish;
-    document.getElementById("poem-top").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.body.classList.toggle("show-fr", !showingEnglish);
 
-    function toggleReflection() {
-      const r = document.getElementById('reflection');
+      document.querySelectorAll(".lang-toggle").forEach(btn => {
+        btn.textContent = showingEnglish ? "Lire en français" : "Read in English";
+      });
 
-      if (r.style.display === 'none' || r.style.display === '') {
-        r.style.display = 'flex';
-        if (window.innerWidth <= 600) {
-          if (showingEnglish) {
-            document.getElementById('reflection-fr').style.display = 'none';
-            document.getElementById('reflection-en').style.display = 'block';
-          } else {
-            document.getElementById('reflection-fr').style.display = 'block';
-            document.getElementById('reflection-en').style.display = 'none';
-          }
-        } else {
-          // desktop: show both
-          document.getElementById('reflection-fr').style.display = 'block';
-          document.getElementById('reflection-en').style.display = 'block';
-        }
-      } else {
-        r.style.display = 'none';
-      }
+      document.getElementById("reflections-top").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
-
-    window.addEventListener("load", () => {
-      if (window.innerWidth <= 600) {
-        document.getElementById("poem-fr").style.display = "none";
-        document.getElementById("poem-en").style.display = "block";
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-        showingEnglish = true;
-        document.querySelectorAll(".lang-toggle").forEach(btn => {
-          btn.textContent = "Lire en français";
-        });
-      } else {
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-      }
-    });
   </script>
-
-  </body>
+</body>
 </html>

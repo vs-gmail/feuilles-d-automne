@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Bree+Serif&display=swap" rel="stylesheet">
 
-   <style>
+  <style>
     body {
       font-family: 'Alegreya', serif;
       margin: 1rem;
@@ -23,7 +23,7 @@
       padding: 0 1rem;
     }
 
-    /* Poem columns wrapper (centered with nav offset) */
+    /* Two columns (centered with nav offset) */
     .columns-wrapper {
       display: flex;
       justify-content: center;
@@ -43,55 +43,18 @@
       margin-bottom: 0.5rem;
     }
 
-    .columns-wrapper p {
+    .columns-wrapper p.reflection-text {
+      text-align: justify;
       white-space: pre-wrap;
-    }
-
-    /* Reflection wrapper: fully centered, no nav offset */
-    .reflection-columns {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
-      margin-left: 0; 
-    }
-
-    .reflection-columns > div {
-      max-width: 400px;
-      flex: 1;
+      margin-top: 0;
     }
 
     .lieu-date {
       text-align: center;
       font-style: italic;
-      margin: 2rem 0;
+      margin: 2rem 0 2rem 175px; /* same nav offset as the columns */
     }
 
-    #reflection {
-      display: none; /* hidden by default */
-    }
-
-    #reflection p {
-      text-align: justify;
-      white-space: pre-wrap;
-    }
-
-    hr {
-      margin: 2rem 0 1rem;
-      border: 0;
-      border-top: 1px solid #ccc;
-    }
-
-    .comments-wrapper {
-      max-width: 700px;
-      margin: 2rem auto;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-    }
-
-    /* Mobile-only language toggle buttons */
-
-  
     button {
       font-family: 'Alegreya', serif;
       background: #875626;
@@ -118,13 +81,15 @@
       transform: scale(1.02);
     }
 
-    /* Language toggle buttons - slightly more compact */
+    /* Mobile-only language toggle buttons */
     .lang-toggle {
       padding: 0.4rem 1.3rem;
       font-size: 0.9rem;
     }
+
     @media (max-width: 600px) {
-      .columns-wrapper {
+      .columns-wrapper,
+      .lieu-date {
         margin-left: 0;
       }
 
@@ -142,16 +107,16 @@
         border-radius: 18px;
       }
 
-      #poem-fr { display: none; }
-      #poem-en { display: block; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
+      /* English shown by default on mobile */
+      #col-fr { display: none; }
+      #col-en { display: block; }
+
+      body.show-fr #col-fr { display: block; }
+      body.show-fr #col-en { display: none; }
     }
 
     @media (min-width: 601px) {
       .lang-toggle { display: none; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
     }
   </style>
 </head>
@@ -162,106 +127,16 @@
     <!-- Mobile toggle button (top) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
 
-    <!-- Poems -->
-<div class="columns-wrapper" id="poem-top">
-      <div id="poem-fr">
+    <!-- Titles + Reflections -->
+    <div class="columns-wrapper" id="reflections-top">
+      <div id="col-fr">
         <p class="title">Retours</p>
-        <p>
-‘Dans les mêmes eaux courantes
-on ne se rebaigne jamais’.
-Échos des moi éclipsés
-emportés par
-les trans-formations du temps
-me poussent à revivre
-mes retours.
-
-Accueilli à bras ouverts
-je retombe dans de vieux modes
-mon autre vie en oubli
-celle qui est la vraie
-devient invraisemblable.
-
-Reprenant la manche,
-il y a toujours une place pour moi.
-Peu importe si mon moi tout rond
-peut occuper leur espace bien carré.
-M’a-t-il jamais convenu ?
-
-Pourtant, la nostalgie
-encadre,
-s’accroche,
-m’attache à
-un torrent passé
-troublé à présent
-par le temps qui coule.
-
-Baigné dans une affection familière
-une double baignade temporelle
-semble bien possible.
-Enfin, presque.
-
-Sur leur propre terrain
-comme iels veulent.
-Tout ce qui compte
-c’est leur ici-et-maintenant.
-
-Alors que le miaulement feutré
-de ma vie lointaine
-résonne doucement
-dans la boîte de Schrödinger,
-à ce retour-là
-je me défais pleinement chez moi.
-        </p>
+        <p class="reflection-text">Ce poème explore le paradoxe des retours : aucun retour chez soi ne peut reproduire le passé. Les vers d’ouverture — « Dans les mêmes eaux courantes / on ne se rebaigne jamais » — font écho à Héraclite, pour qui tout est flux et transformation. Quoique accueilli à bras ouverts, les tentatives du nomade de reprendre ses habitudes d’autrefois posent des défis, tous invisibles à la famille. L’image d’un « moi tout rond » tentant d’occuper un « espace bien carré » souligne la reconnaissance de cette impossibilité de réintégration. Le « miaulement feutré » dans la boîte de Schrödinger suggère une tension entre ces réalités simultanées face à une vie « réelle » vécue ailleurs qui devient progressivement invraisemblable. Le poème conclut avec la réalisation que le caractère fondamental de la condition nomade est l’expérience de désappartenance.</p>
       </div>
 
-      <div id="poem-en">
+      <div id="col-en">
         <p class="title">Homecomings</p>
-        <p>
-‘Into the flowing waters of the river
-one never dips twice’.
-Echoes of selves left behind
-washed away by
-the trans-formations of time
-moves me to experience anew
-my homecomings.
-
-Welcomed with open arms
-I slip into old habits
-oblivious to my other life
-real life
-turned not-so-real.
-
-Picking up where we left off
-there’s always room for me.
-No matter if my round self
-fits into their square space.
-Perhaps never a good fit?
-
-Yet, nostalgia
-frames,
-clings,
-ties me to
-a flowing past
-now muddied
-as time slips us by.
-
-Bathing in familiar affection
-double-dipping in time’s river
-seems somehow possible.
-Well, almost.
-
-On their turf
-on their terms
-all that matters
-is their here-and-now.
-
-As the muffled meow
-of my life afar
-echoes softly
-in Schroedinger’s box,
-to this homecoming
-I submit, fully unhomed.
-        </p>
+        <p class="reflection-text">This poem explores the paradox of return: no homecoming can replicate the past. The opening lines, “Into the flowing waters of the river / one never dips twice,” echo Heraclitus’ insight that everything exists in flux. Though welcomed with open arms, the nomad’s attempts to slip back into old habits pose challenges, all invisible to the family. The image of a round self attempting to fit a square space of home underscores the recognition of this impossibility of reintegration. The muffled meow in Schrödinger’s box captures the tension between these simultaneous realities even when “real” life lived elsewhere grows distant and “not-so-real.” The poem concludes with the realization that the fundamental nature of the nomadic condition is the experience of unhoming.</p>
       </div>
     </div>
 
@@ -271,108 +146,29 @@ I submit, fully unhomed.
       <p>Le 24 avril 2025 | 24 April 2025 </p>
     </div>
 
-    <!-- Mobile toggle button (after poem & location/date) -->
+    <!-- Mobile toggle button (bottom) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
-
-    <!-- Reflection toggle button -->
-    
-    <button onclick="toggleReflection()">Réflexions / Reflections</button>
-
-    <hr>
-
-    <!-- Reflections -->
-    <div id="reflection" class="reflection-columns">
-      <div id="reflection-fr">
-        <p>
-Ce poème explore le paradoxe des retours : aucun retour chez soi ne peut reproduire le passé. Les vers d’ouverture — « Dans les mêmes eaux courantes / on ne se rebaigne jamais » — font écho à Héraclite, pour qui tout est flux et transformation. Quoique accueilli à bras ouverts, les tentatives du nomade de reprendre ses habitudes d’autrefois posent des défis, tous invisibles à la famille. L’image d’un « moi tout rond » tentant d’occuper un « espace bien carré » souligne la reconnaissance de cette impossibilité de réintégration. Le « miaulement feutré » dans la boîte de Schrödinger suggère une tension entre ces réalités simultanées face à une vie « réelle » vécue ailleurs qui devient progressivement invraisemblable. Le poème conclut avec la réalisation que le caractère fondamental de la condition nomade est l’expérience de désappartenance.        </p>
-      </div>
-      <div id="reflection-en">
-        <p>
-This poem explores the paradox of return: no homecoming can replicate the past. The opening lines, “Into the flowing waters of the river / one never dips twice,” echo Heraclitus’ insight that everything exists in flux. Though welcomed with open arms, the nomad’s attempts to slip back into old habits pose challenges, all invisible to the family. The image of a round self attempting to fit a square space of home underscores the recognition of this impossibility of reintegration. The muffled meow in Schrödinger’s box captures the tension between these simultaneous realities even when “real” life lived elsewhere grows distant and “not-so-real.” The poem concludes with the realization that the fundamental nature of the nomadic condition is the experience of unhoming.        </p>
-      </div>
-    </div>
 
   </div>
 
-  <!-- Disqus -->
   <script>
     let showingEnglish = true;
 
     function toggleLanguage() {
       if (window.innerWidth > 600) return; // desktop unaffected
 
-      const fr = document.getElementById("poem-fr");
-      const en = document.getElementById("poem-en");
-      const reflFr = document.getElementById("reflection-fr");
-      const reflEn = document.getElementById("reflection-en");
-      const buttons = document.querySelectorAll(".lang-toggle");
-
-      if (showingEnglish) {
-        en.style.display = "none";
-        fr.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflEn.style.display = "none";
-          reflFr.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Read in English");
-      } else {
-        fr.style.display = "none";
-        en.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflFr.style.display = "none";
-          reflEn.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Lire en français");
-      }
-
       showingEnglish = !showingEnglish;
-    document.getElementById("poem-top").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.body.classList.toggle("show-fr", !showingEnglish);
 
-    function toggleReflection() {
-      const r = document.getElementById('reflection');
+      document.querySelectorAll(".lang-toggle").forEach(btn => {
+        btn.textContent = showingEnglish ? "Lire en français" : "Read in English";
+      });
 
-      if (r.style.display === 'none' || r.style.display === '') {
-        r.style.display = 'flex';
-        if (window.innerWidth <= 600) {
-          if (showingEnglish) {
-            document.getElementById('reflection-fr').style.display = 'none';
-            document.getElementById('reflection-en').style.display = 'block';
-          } else {
-            document.getElementById('reflection-fr').style.display = 'block';
-            document.getElementById('reflection-en').style.display = 'none';
-          }
-        } else {
-          // desktop: show both
-          document.getElementById('reflection-fr').style.display = 'block';
-          document.getElementById('reflection-en').style.display = 'block';
-        }
-      } else {
-        r.style.display = 'none';
-      }
+      document.getElementById("reflections-top").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
-
-    window.addEventListener("load", () => {
-      if (window.innerWidth <= 600) {
-        document.getElementById("poem-fr").style.display = "none";
-        document.getElementById("poem-en").style.display = "block";
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-        showingEnglish = true;
-        document.querySelectorAll(".lang-toggle").forEach(btn => {
-          btn.textContent = "Lire en français";
-        });
-      } else {
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-      }
-    });
   </script>
-
-  </body>
+</body>
 </html>

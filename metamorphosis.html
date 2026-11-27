@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Bree+Serif&display=swap" rel="stylesheet">
 
-    <style>
+  <style>
     body {
       font-family: 'Alegreya', serif;
       margin: 1rem;
@@ -23,7 +23,7 @@
       padding: 0 1rem;
     }
 
-    /* Poem columns wrapper (centered with nav offset) */
+    /* Two columns (centered with nav offset) */
     .columns-wrapper {
       display: flex;
       justify-content: center;
@@ -43,55 +43,18 @@
       margin-bottom: 0.5rem;
     }
 
-    .columns-wrapper p {
+    .columns-wrapper p.reflection-text {
+      text-align: justify;
       white-space: pre-wrap;
-    }
-
-    /* Reflection wrapper: fully centered, no nav offset */
-    .reflection-columns {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
-      margin-left: 0; 
-    }
-
-    .reflection-columns > div {
-      max-width: 400px;
-      flex: 1;
+      margin-top: 0;
     }
 
     .lieu-date {
       text-align: center;
       font-style: italic;
-      margin: 2rem 0;
+      margin: 2rem 0 2rem 175px; /* same nav offset as the columns */
     }
 
-    #reflection {
-      display: none; /* hidden by default */
-    }
-
-    #reflection p {
-      text-align: justify;
-      white-space: pre-wrap;
-    }
-
-    hr {
-      margin: 2rem 0 1rem;
-      border: 0;
-      border-top: 1px solid #ccc;
-    }
-
-    .comments-wrapper {
-      max-width: 700px;
-      margin: 2rem auto;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-    }
-
-    /* Mobile-only language toggle buttons */
-
-  
     button {
       font-family: 'Alegreya', serif;
       background: #875626;
@@ -118,13 +81,15 @@
       transform: scale(1.02);
     }
 
-    /* Language toggle buttons - slightly more compact */
+    /* Mobile-only language toggle buttons */
     .lang-toggle {
       padding: 0.4rem 1.3rem;
       font-size: 0.9rem;
     }
+
     @media (max-width: 600px) {
-      .columns-wrapper {
+      .columns-wrapper,
+      .lieu-date {
         margin-left: 0;
       }
 
@@ -142,16 +107,16 @@
         border-radius: 18px;
       }
 
-      #poem-fr { display: none; }
-      #poem-en { display: block; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
+      /* English shown by default on mobile */
+      #col-fr { display: none; }
+      #col-en { display: block; }
+
+      body.show-fr #col-fr { display: block; }
+      body.show-fr #col-en { display: none; }
     }
 
     @media (min-width: 601px) {
       .lang-toggle { display: none; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
     }
   </style>
 </head>
@@ -162,148 +127,16 @@
     <!-- Mobile toggle button (top) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
 
-    <!-- Poems -->
-<div class="columns-wrapper" id="poem-top">
-      <div id="poem-fr">
+    <!-- Titles + Reflections -->
+    <div class="columns-wrapper" id="reflections-top">
+      <div id="col-fr">
         <p class="title">Métamorphose</p>
-        <p>
-Point de bungalows,
-des immeubles bétonnés
-prolifèrent,
-oases de vie denses
-où le calme
-chuchote
-tout doucement
-lorsqu’on traverse
-des parterres verdoyants.
-
-Les sons du kannada,
-télougou et tamoul
-se mêlent à présent
-au hindi, à l’oriya —
-palette élargie
-de langues nouvelles
-dans les rues du Sud profond.
-
-La circulation qui serpente
-aux carrefours 
-jadis tranquilles—
-se fait un spectacle
-Et la largesse 
-des bengulourien·es
-s’évapore
-derrière
-le volant.
-
-Klaxons tonitruants,
-Freins grinçants,
-Pneus crissants
-qui dérapent
-et s’arrêtent rarement,
-Et le métro
-bourdonne en haut,
-colorant
-le nouveau tumulte
-de la vie urbaine.
-
-Les darshinis servent
-la tradition
-à leurs patrons :
-Idlis, dosas,
-désormais dégustés
-avec une touche de paneer,
-Alors que la bière coule
-à la pression,
-abreuvant la soif
-des techos-buveurs.
-
-Pendant que les jeunes d’hier
-de l’aube de l’indépendance
-cherchent refuge
-dans des îlots qui perdurent,
-La vie libérale danse
-au pouls constant
-du Changement.
-
-Mais…
-
-Les coco-palmiers de Bengaluru
-surplombent toujours
-du haut des terrasses
-presque éteintes
-des demeures d’antan.
-        </p>
+        <p class="reflection-text"><em>Métamorphose</em> peint le tableau vif de Bengaluru, une ville en pleine mutation, traversée par les vagues migratoires, le dynamisme de l’économie numérique et l’évolution de ses paysages urbains. Mais cette modernité n’a pas remplacé entièrement la tradition. Ainsi, les darshinis, cantines locales accessibles, saines et rapides, partagent l’espace urbain avec les microbrasseries, aujourd’hui emblématiques d’une Bengaluru branchée et mondialisée. Entre ces deux univers se dessine une vie plurielle, où vit toujours une génération qui a connu la Bengaluru d’avant. Le poème se referme sur les cocotiers, toujours debout au-dessus des terrasses en voie de disparition, un dernier souffle de constance, un fil de mémoire spatial qui résiste au rythme mouvant d’une ville en ébullition.</p>
       </div>
 
-      <div id="poem-en">
+      <div id="col-en">
         <p class="title">Metamorphosis</p>
-        <p>
-Bungalows no more,
-concrete flats
-mushroom,
-dense living oases
-where calm 
-whispers 
-ever so faintly
-as you walk by
-landscaped lushness.
-
-Chatter in Kannada
-Telugu and Tamil
-Now mixes with
-Hindi, Oriya—
-a host of tongues 
-new to the streets
-of the deep South.
-
-Traffic noodles
-at previously sleepy
-intersections
-are a sight to behold
-As the largesse 
-of the Bengalurian
-evaporates 
-behind
-the wheel.
-
-Honking horns
-Squealing brakes
-Screeching wheels
-that swerve
-and rarely stop
-As the metro
-hums along overhead
-coloring the
-new humdrum
-of urban life.
-
-Darshinis serve
-Tradition
-to their patrons:
-Idlis, Dosas
-Now savored with
-A twist of paneer,
-While beer flows 
-On tap 
-quenching the thirst
-techie-tipplers.
-
-As the yesteryoung
-of post-Independence 
-seek comfort
-in islets of defiance
-Liberal Life dances
-to the relentless pulse 
-of Change.
-
-Yet…
-
-Bengaluru’s Coconut palms 
-Still sway
-High above the terraces
-of the vanishing
-homes of yesteryear.
-        </p>
+        <p class="reflection-text"><em>Metamorphosis</em> offers a vivid, layered portrait of a city in flux—Bengaluru—as it navigates rapid urbanization, demographic shifts, and cultural convergence. Yet this modernity has not completely superseded tradition.  Thus,  darshinis—humble, healthy, fast-food eateries—share urban space with microbreweries, emblematic of the city’s new plugged-in professional class. Between these two worlds emerges a plural life, where an older generation, shaped by pre-globalized Bengaluru, still lives and remembers. The poem’s closing image of coconut palms swaying above vanishing terraces — that last breath of continuity, a thread of spatial memory that quietly resists the city’s restless pulse of change.</p>
       </div>
     </div>
 
@@ -313,110 +146,29 @@ homes of yesteryear.
       <p>Le 16 mai 2025 | 16 May 2025</p>
     </div>
 
-    <!-- Mobile toggle button (after poem & location/date) -->
+    <!-- Mobile toggle button (bottom) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
-
-    <!-- Reflection toggle button -->
-    
-    <button onclick="toggleReflection()">Réflexions / Reflections</button>
-
-    <hr>
-
-    <!-- Reflections -->
-    <div id="reflection" class="reflection-columns">
-      <div id="reflection-fr">
-        <p>
-<em>Métamorphose</em> peint le tableau vif de Bengaluru, une ville en pleine mutation, traversée par les vagues migratoires, le dynamisme de l’économie numérique et l’évolution de ses paysages urbains. Mais cette modernité n’a pas remplacé entièrement la tradition. Ainsi, les darshinis, cantines locales accessibles, saines et rapides, partagent l’espace urbain avec les microbrasseries, aujourd’hui emblématiques d’une Bengaluru branchée et mondialisée. Entre ces deux univers se dessine une vie plurielle, où vit toujours une génération qui a connu la Bengaluru d’avant. Le poème se referme sur les cocotiers, toujours debout au-dessus des terrasses en voie de disparition, un dernier souffle de constance, un fil de mémoire spatial qui résiste au rythme mouvant d’une ville en ébullition.
-        </p>
-      </div>
-      <div id="reflection-en">
-        <p>
-<em>Metamorphosis</em> offers a vivid, layered portrait of a city in flux—Bengaluru—as it navigates rapid urbanization, demographic shifts, and cultural convergence. Yet this modernity has not completely superseded tradition.  Thus,  darshinis—humble, healthy, fast-food eateries—share urban space with microbreweries, emblematic of the city’s new plugged-in professional class. Between these two worlds emerges a plural life, where an older generation, shaped by pre-globalized Bengaluru, still lives and remembers. The poem’s closing image of coconut palms swaying above vanishing terraces — that last breath of continuity, a thread of spatial memory that quietly resists the city’s restless pulse of change.
-        </p>
-      </div>
-    </div>
 
   </div>
 
-  <!-- Disqus -->
   <script>
     let showingEnglish = true;
 
     function toggleLanguage() {
       if (window.innerWidth > 600) return; // desktop unaffected
 
-      const fr = document.getElementById("poem-fr");
-      const en = document.getElementById("poem-en");
-      const reflFr = document.getElementById("reflection-fr");
-      const reflEn = document.getElementById("reflection-en");
-      const buttons = document.querySelectorAll(".lang-toggle");
-
-      if (showingEnglish) {
-        en.style.display = "none";
-        fr.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflEn.style.display = "none";
-          reflFr.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Read in English");
-      } else {
-        fr.style.display = "none";
-        en.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflFr.style.display = "none";
-          reflEn.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Lire en français");
-      }
-
       showingEnglish = !showingEnglish;
-    document.getElementById("poem-top").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.body.classList.toggle("show-fr", !showingEnglish);
 
-    function toggleReflection() {
-      const r = document.getElementById('reflection');
+      document.querySelectorAll(".lang-toggle").forEach(btn => {
+        btn.textContent = showingEnglish ? "Lire en français" : "Read in English";
+      });
 
-      if (r.style.display === 'none' || r.style.display === '') {
-        r.style.display = 'flex';
-        if (window.innerWidth <= 600) {
-          if (showingEnglish) {
-            document.getElementById('reflection-fr').style.display = 'none';
-            document.getElementById('reflection-en').style.display = 'block';
-          } else {
-            document.getElementById('reflection-fr').style.display = 'block';
-            document.getElementById('reflection-en').style.display = 'none';
-          }
-        } else {
-          // desktop: show both
-          document.getElementById('reflection-fr').style.display = 'block';
-          document.getElementById('reflection-en').style.display = 'block';
-        }
-      } else {
-        r.style.display = 'none';
-      }
+      document.getElementById("reflections-top").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
-
-    window.addEventListener("load", () => {
-      if (window.innerWidth <= 600) {
-        document.getElementById("poem-fr").style.display = "none";
-        document.getElementById("poem-en").style.display = "block";
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-        showingEnglish = true;
-        document.querySelectorAll(".lang-toggle").forEach(btn => {
-          btn.textContent = "Lire en français";
-        });
-      } else {
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-      }
-    });
   </script>
-
-  </body>
+</body>
 </html>

@@ -1,4 +1,4 @@
-«&nbsp;<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Bree+Serif&display=swap" rel="stylesheet">
 
-   <style>
+  <style>
     body {
       font-family: 'Alegreya', serif;
       margin: 1rem;
@@ -23,7 +23,7 @@
       padding: 0 1rem;
     }
 
-    /* Poem columns wrapper (centered with nav offset) */
+    /* Two columns (centered with nav offset) */
     .columns-wrapper {
       display: flex;
       justify-content: center;
@@ -43,64 +43,18 @@
       margin-bottom: 0.5rem;
     }
 
-    .columns-wrapper p {
+    .columns-wrapper p.reflection-text {
+      text-align: justify;
       white-space: pre-wrap;
-    }
-
-    /* Reflection wrapper: fully centered, no nav offset */
-    .reflection-columns {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
-      margin-left: 0; 
-    }
-
-    .reflection-columns > div {
-      max-width: 400px;
-      flex: 1;
+      margin-top: 0;
     }
 
     .lieu-date {
       text-align: center;
       font-style: italic;
-      margin: 2rem 0;
+      margin: 2rem 0 2rem 175px; /* same nav offset as the columns */
     }
 
-    #reflection {
-      display: none; /* hidden by default */
-    }
-
-    #reflection p {
-      text-align: justify;
-      white-space: pre-wrap;
-    }
-
-    hr {
-      margin: 2rem 0 1rem;
-      border: 0;
-      border-top: 1px solid #ccc;
-    }
-
-    .comments-wrapper {
-      max-width: 700px;
-      margin: 2rem auto;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-    }
-
-    /* Mobile-only language toggle buttons */
-
-a {
-  color: #875626;
-  text-decoration: underline dotted;
-}
-
-a:hover {
-  color: #a0613c;
-}
-
-  
     button {
       font-family: 'Alegreya', serif;
       background: #875626;
@@ -127,13 +81,15 @@ a:hover {
       transform: scale(1.02);
     }
 
-    /* Language toggle buttons - slightly more compact */
+    /* Mobile-only language toggle buttons */
     .lang-toggle {
       padding: 0.4rem 1.3rem;
       font-size: 0.9rem;
     }
+
     @media (max-width: 600px) {
-      .columns-wrapper {
+      .columns-wrapper,
+      .lieu-date {
         margin-left: 0;
       }
 
@@ -151,16 +107,16 @@ a:hover {
         border-radius: 18px;
       }
 
-      #poem-fr { display: none; }
-      #poem-en { display: block; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
+      /* English shown by default on mobile */
+      #col-fr { display: none; }
+      #col-en { display: block; }
+
+      body.show-fr #col-fr { display: block; }
+      body.show-fr #col-en { display: none; }
     }
 
     @media (min-width: 601px) {
       .lang-toggle { display: none; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
     }
   </style>
 </head>
@@ -171,170 +127,22 @@ a:hover {
     <!-- Mobile toggle button (top) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
 
-    <!-- Poems -->
-    <div class="columns-wrapper" id="poem-top">
-      <div id="poem-fr">
+    <!-- Titles + Reflections -->
+    <div class="columns-wrapper" id="reflections-top">
+      <div id="col-fr">
         <p class="title">Bols flottants</p>
-        <p>
-Observer ces bols blancs
-flotter
-alors qu’ils se heurtent,
-se transformant 
-en mini-gongs,
-me transporte
-aux froides nuits 
-de Chicago
-où les rafales de vent
-sur le Lac Michigan
-faisaient entonner
-en chorus
-le son distinct
-des banquises
-qui s’entrechoquent.
+        <p class="reflection-text"><em>Bols Flottants</em> déploie une réflexion lucrétienne sur le son, le hasard et la mémoire. Il met en résonance deux expériences sensorielles séparées par l'espace-temps : le cliquetis des bols de Clinamen et la musique fragile des banquises sur le lac Michigan. Le son sert de tissu qui lie, reliant lieux, saisons et vies vécues, et le passé revient habiter l'instant. La présence silencieuse de l'«&nbsp;ami d'antan&nbsp;» inscrit l'expérience dans un partage sensible, suggérant comment être touchés ensemble par la même sensation approfondit les liens d'amitié. Le poème affirme une harmonie singulière née du hasard, de l'attention et de l'expérience incarnée.
 
-Je m’émerveillais alors,
-depuis la chaleur
-de mon lit douillet,
-à deux pas
-du rivage gelé,
-à entendre
-cette musique magique — 
-inouïe 
-aux oreilles tropicales —
-de glace 
-sur glace.
-
-Contempler en silence
-en cette chaude journée d’été,
-aux côtés de mon ami d’antan,
-le corps de ballet 
-des Clinamen tout blanc
-glisser 
-en un cortège sinueux 
-de porcelaine blanche,
-leurs reflets parfaits
-dans le bassin bleu clair,
-me fait m’arrêter
-pour songer
-aux années écoulées
-depuis que 
-j’ai entendu
-le chœur improbable
-de ces banquises-là.
-
-Les sons
-d’ici et maintenant,
-sous la Rotonde 
-baignée de lumière,
-de l’ancienne Bourse,
-se font rejoindre,
-en un continuum improbable,
-par les dendrons tentaculaires
-de mon esprit profond,
-avec 
-les fenêtres
-engivrées
-d’une vie passée.
-
-Je m’émerveille à nouveau,
-cette fois,
-devant la surprenante
-polyphonie —
-la concordance
-entre les notes céramiques
-du bassin
-et les tonalités glacées
-du lac,
-tandis que 
-mon esprit-voyageur 
-du temps
-s’harmonise
-à une musique
-qui résonne
-d’une légèreté du vécu.
-        </p>
+Une visite en août 2025 à <a <a href="https://www.pinaultcollection.com/fr/boursedecommerce/celeste-boursier-mougenot" target="_blank" rel="noopener noreferrer">Clinamen</a>, une installation d'art, par Céleste&nbsp;Boursier-Mougenot à la Bourse du Commerce à Paris a inspiré ce poème.</p>
       </div>
 
-      <div id="poem-en">
+      <div id="col-en">
         <p class="title">Floating Bowls</p>
-        <p>
-Watching the white bowls
-float by
-as they collide,
-transforming their
-likeness into
-mini-gongs,
-takes me back
-to cold Chicago nights
-when wind gusts
-on Lake Michigan
-produced
-that distinct
-sound of
-clinking
-ice floes.
+        <p class="reflection-text"><em>Floating Bowls</em> unfolds a Lucretian meditation on sound, chance, and memory. It links two experiences spatio-temporally separated: the clinking of Clinamen's bowls and the fragile music of ice floes on Lake Michigan. Sound serves as connective tissue, linking places, seasons, and lived lives, and the past returns to inhabit the present. The silent presence of the "longtime friend" situates experience within shared perception, suggesting how being touched together by the same experience deepens friendship. The poem affirms a singular harmony born of chance, attention, and embodied experience.
 
-I marveled then,
-from the warmth
-of my cosy bed,
-a mere block
-away from
-the frozen shore,
-on hearing
-that magical music —
-unlike any
-heard in the tropics —
-of ice on ice.
-
-Silently beholding 
-on this hot summer day,
-alongside my longtime friend,
-the corps de ballet 
-of white Clinamen
-glide 
-in a sinuous train
-of white porcelain,
-mirrored perfectly
-in the clear-blue pool,
-gives me pause
-to reflect
-on the years
-gone by
-since I heard
-the unlikely chorus
-of those ice floes.
-
-The sounds of
-the here and the now,
-under
-the light-filled rotonda
-of the old Bourse,
-are joined
-in unlikely continuum
-by the tentacular dendrons
-in the far reaches
-of this mind,
-with the frost-filled
-windows
-of a past life.
-
-I marvel once more,
-this time,
-at the surprising
-polyphony —
-the concordance
-between the ceramic notes
-from the pool
-and the icy tones
-of the lake,
-while
-my time-traveling 
-mind
-harmonizes
-to a music
-that resonates
-with a lightness of being.
-        </p>
+This poem was inspired by an August 2025 visit to <a href="https://www.pinaultcollection.com/en/boursedecommerce/celeste-boursier-mougenot"
+   target="_blank"
+   rel="noopener noreferrer">Clinamen</a>, an art installation by Céleste&nbsp;Boursier-Mougenot at the Bourse du Commerce in Paris.</p>
       </div>
     </div>
 
@@ -344,115 +152,29 @@ with a lightness of being.
       <p>le 03 septembre 2025 | 03 September 2025</p>
     </div>
 
-    <!-- Mobile toggle button (after poem & location/date) -->
+    <!-- Mobile toggle button (bottom) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
-
-    <!-- Reflection toggle button -->
-    
-    <button onclick="toggleReflection()">Réflexions / Reflections</button>
-
-    <hr>
-
-    <!-- Reflections -->
-    <div id="reflection" class="reflection-columns">
-      <div id="reflection-fr">
-        <p>
-<em>Bols Flottants</em> déploie une réflexion lucrétienne sur le son, le hasard et la mémoire. Il met en résonance deux expériences sensorielles séparées par l'espace-temps : le cliquetis des bols de Clinamen et la musique fragile des banquises sur le lac Michigan. Le son sert de tissu qui lie, reliant lieux, saisons et vies vécues, et le passé revient habiter l'instant. La présence silencieuse de l'«&nbsp;ami d'antan&nbsp;» inscrit l'expérience dans un partage sensible, suggérant comment être touchés ensemble par la même sensation approfondit les liens d'amitié. Le poème affirme une harmonie singulière née du hasard, de l'attention et de l'expérience incarnée.
-
-Une visite en août 2025 à <a <a href="https://www.pinaultcollection.com/fr/boursedecommerce/celeste-boursier-mougenot" target="_blank" rel="noopener noreferrer">Clinamen</a>, une installation d'art, par Céleste&nbsp;Boursier-Mougenot à la Bourse du Commerce à Paris a inspiré ce poème.
-        </p>
-      </div>
-      <div id="reflection-en">
- <p>
-<em>Floating Bowls</em> unfolds a Lucretian meditation on sound, chance, and memory. It links two experiences spatio-temporally separated: the clinking of Clinamen's bowls and the fragile music of ice floes on Lake Michigan. Sound serves as connective tissue, linking places, seasons, and lived lives, and the past returns to inhabit the present. The silent presence of the "longtime friend" situates experience within shared perception, suggesting how being touched together by the same experience deepens friendship. The poem affirms a singular harmony born of chance, attention, and embodied experience.
-
-This poem was inspired by an August 2025 visit to <a href="https://www.pinaultcollection.com/en/boursedecommerce/celeste-boursier-mougenot"
-   target="_blank"
-   rel="noopener noreferrer">Clinamen</a>, an art installation by Céleste&nbsp;Boursier-Mougenot at the Bourse du Commerce in Paris.
-      </div>
-    </div>
 
   </div>
 
-  <!-- Disqus -->
   <script>
     let showingEnglish = true;
 
     function toggleLanguage() {
       if (window.innerWidth > 600) return; // desktop unaffected
 
-      const fr = document.getElementById("poem-fr");
-      const en = document.getElementById("poem-en");
-      const reflFr = document.getElementById("reflection-fr");
-      const reflEn = document.getElementById("reflection-en");
-      const buttons = document.querySelectorAll(".lang-toggle");
-
-      if (showingEnglish) {
-        en.style.display = "none";
-        fr.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflEn.style.display = "none";
-          reflFr.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Read in English");
-      } else {
-        fr.style.display = "none";
-        en.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflFr.style.display = "none";
-          reflEn.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Lire en français");
-      }
-
       showingEnglish = !showingEnglish;
-    document.getElementById("poem-top").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.body.classList.toggle("show-fr", !showingEnglish);
 
-    function toggleReflection() {
-      const r = document.getElementById('reflection');
+      document.querySelectorAll(".lang-toggle").forEach(btn => {
+        btn.textContent = showingEnglish ? "Lire en français" : "Read in English";
+      });
 
-      if (r.style.display === 'none' || r.style.display === '') {
-        r.style.display = 'flex';
-        if (window.innerWidth <= 600) {
-          if (showingEnglish) {
-            document.getElementById('reflection-fr').style.display = 'none';
-            document.getElementById('reflection-en').style.display = 'block';
-          } else {
-            document.getElementById('reflection-fr').style.display = 'block';
-            document.getElementById('reflection-en').style.display = 'none';
-          }
-        } else {
-          // desktop: show both
-          document.getElementById('reflection-fr').style.display = 'block';
-          document.getElementById('reflection-en').style.display = 'block';
-        }
-      } else {
-        r.style.display = 'none';
-      }
+      document.getElementById("reflections-top").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
-
-    window.addEventListener("load", () => {
-      if (window.innerWidth <= 600) {
-        document.getElementById("poem-fr").style.display = "none";
-        document.getElementById("poem-en").style.display = "block";
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-        showingEnglish = true;
-        document.querySelectorAll(".lang-toggle").forEach(btn => {
-          btn.textContent = "Lire en français";
-        });
-      } else {
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-      }
-    });
   </script>
-
-  </body>
+</body>
 </html>

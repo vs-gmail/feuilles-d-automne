@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Bree+Serif&display=swap" rel="stylesheet">
 
-    <style>
+  <style>
     body {
       font-family: 'Alegreya', serif;
       margin: 1rem;
@@ -23,7 +23,7 @@
       padding: 0 1rem;
     }
 
-    /* Poem columns wrapper (centered with nav offset) */
+    /* Two columns (centered with nav offset) */
     .columns-wrapper {
       display: flex;
       justify-content: center;
@@ -43,55 +43,18 @@
       margin-bottom: 0.5rem;
     }
 
-    .columns-wrapper p {
+    .columns-wrapper p.reflection-text {
+      text-align: justify;
       white-space: pre-wrap;
-    }
-
-    /* Reflection wrapper: fully centered, no nav offset */
-    .reflection-columns {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
-      margin-left: 0; 
-    }
-
-    .reflection-columns > div {
-      max-width: 400px;
-      flex: 1;
+      margin-top: 0;
     }
 
     .lieu-date {
       text-align: center;
       font-style: italic;
-      margin: 2rem 0;
+      margin: 2rem 0 2rem 175px; /* same nav offset as the columns */
     }
 
-    #reflection {
-      display: none; /* hidden by default */
-    }
-
-    #reflection p {
-      text-align: justify;
-      white-space: pre-wrap;
-    }
-
-    hr {
-      margin: 2rem 0 1rem;
-      border: 0;
-      border-top: 1px solid #ccc;
-    }
-
-    .comments-wrapper {
-      max-width: 700px;
-      margin: 2rem auto;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-    }
-
-    /* Mobile-only language toggle buttons */
-
-  
     button {
       font-family: 'Alegreya', serif;
       background: #875626;
@@ -118,13 +81,15 @@
       transform: scale(1.02);
     }
 
-    /* Language toggle buttons - slightly more compact */
+    /* Mobile-only language toggle buttons */
     .lang-toggle {
       padding: 0.4rem 1.3rem;
       font-size: 0.9rem;
     }
+
     @media (max-width: 600px) {
-      .columns-wrapper {
+      .columns-wrapper,
+      .lieu-date {
         margin-left: 0;
       }
 
@@ -142,16 +107,16 @@
         border-radius: 18px;
       }
 
-      #poem-fr { display: none; }
-      #poem-en { display: block; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
+      /* English shown by default on mobile */
+      #col-fr { display: none; }
+      #col-en { display: block; }
+
+      body.show-fr #col-fr { display: block; }
+      body.show-fr #col-en { display: none; }
     }
 
     @media (min-width: 601px) {
       .lang-toggle { display: none; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
     }
   </style>
 </head>
@@ -162,100 +127,16 @@
     <!-- Mobile toggle button (top) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
 
-    <!-- Poems -->
-<div class="columns-wrapper" id="poem-top">
-      <div id="poem-fr">
+    <!-- Titles + Reflections -->
+    <div class="columns-wrapper" id="reflections-top">
+      <div id="col-fr">
         <p class="title">Symbiose</p>
-        <p>
-J’anticipe
-Elle anticipe
-Nous anticipons
-Chacun de notre façon
-
-Elle guette chaque petit mouvement
-écoute chaque petit pas
-sent chaque changement 
-qui me traverse
-
-Moi, j’anticipe
-Sa retraite en cachette
-à mes préparatifs 
-pour partir
-Le plaisir pur
-De ses yeux limpides
-qui suivent
-les rebonds de sa balle
-
-Je lui parle 
-sans attente
-de retours
-ni de mots échangés
-Notre lien se noue
-sur un autre plan
-
-Un regard
-Une caresse
-Une proximité choisie
-par chacun
-
-Vivre ensemble
-Sans façon
-Dans ce nuage 
-de symbiose
-me transforme en
-son étoile humaine
-Et me rend
-tout content
-que cette chienne 
-soit la mienne.
-        </p>
+        <p class="reflection-text">Ce poème capture l’intimité entre deux êtres vivant·es, où chaque geste, chaque regard porte signification au-delà du langage parlé. L’utilisation anaphorique du verbe  « anticiper » souligne une complicité profonde : chacun devine l’autre, sans mots, dans une observation attentive et subtile. Les images sensorielles – mouvements, pas, caresses, proximité choisie – donnent une dimension vivante et incarnée au lien. Le « nuage de symbiose » enveloppe la scène d’une douceur presque magique, tandis que la chute révèle avec tendresse que cette présence attentive est celle d’un animal. Le poème célèbre un équilibre harmonieux où chacun du dyad humain-animal devient lumière pour l’autre.</p>
       </div>
 
-      <div id="poem-en">
+      <div id="col-en">
         <p class="title">Symbiosis</p>
-        <p>
-I anticipate
-She anticipates
-We anticipate
-Each in our own way
-
-She watches my every move
-Listens to my every step
-Senses every change
-traversing me
-
-Me, I anticipate
-her quiet retreat
-as I prepare
-to leave
-The sparkling delight
-in her limpid eyes 
-as she follows 
-her bouncing ball
-
-I speak with
-no expectations
-of replies
-or words in return
-Our bond forms
-on a different plane
-
-A look
-A touch
-A chosen closeness
-For each
-
-Living together
-Simply
-in this cloud
-of symbiosis
-makes of me
-her star human
-And makes me 
-so happy
-that this dogesse
-is all mine.
-        </p>
+        <p class="reflection-text">This poem portrays a subtle, intimate connection between two companions, where each gesture and glance carries meaning beyond the spoken word. The repeated anaphora, “anticipate,” emphasizes the depth of their mutual understanding, as each perceives the other with silent attentiveness. Sensory imagery—movements, steps, touches, chosen closeness—brings the relationship vividly to life. The “cloud of symbiosis” conveys a gentle, almost magical atmosphere, and the final confirmation that this attentive presence belongs to a dog adds an element of surprise. The poem balances simplicity with profound emotion, celebrating a harmonious bond in which each of the human-animal pair becomes a light for the other.</p>
       </div>
     </div>
 
@@ -265,108 +146,29 @@ is all mine.
       <p>le 25 avril 2025 | 25 April 2025</p>
     </div>
 
-    <!-- Mobile toggle button (after poem & location/date) -->
+    <!-- Mobile toggle button (bottom) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
-
-    <!-- Reflection toggle button -->
-    
-    <button onclick="toggleReflection()">Réflexions / Reflections</button>
-
-    <hr>
-
-    <!-- Reflections -->
-    <div id="reflection" class="reflection-columns">
-      <div id="reflection-fr">
-        <p>
-Ce poème capture l’intimité entre deux êtres vivant·es, où chaque geste, chaque regard porte signification au-delà du langage parlé. L’utilisation anaphorique du verbe  « anticiper » souligne une complicité profonde : chacun devine l’autre, sans mots, dans une observation attentive et subtile. Les images sensorielles – mouvements, pas, caresses, proximité choisie – donnent une dimension vivante et incarnée au lien. Le « nuage de symbiose » enveloppe la scène d’une douceur presque magique, tandis que la chute révèle avec tendresse que cette présence attentive est celle d’un animal. Le poème célèbre un équilibre harmonieux où chacun du dyad humain-animal devient lumière pour l’autre.        </p>
-      </div>
-      <div id="reflection-en">
-        <p>
-This poem portrays a subtle, intimate connection between two companions, where each gesture and glance carries meaning beyond the spoken word. The repeated anaphora, “anticipate,” emphasizes the depth of their mutual understanding, as each perceives the other with silent attentiveness. Sensory imagery—movements, steps, touches, chosen closeness—brings the relationship vividly to life. The “cloud of symbiosis” conveys a gentle, almost magical atmosphere, and the final confirmation that this attentive presence belongs to a dog adds an element of surprise. The poem balances simplicity with profound emotion, celebrating a harmonious bond in which each of the human-animal pair becomes a light for the other.        </p>
-      </div>
-    </div>
 
   </div>
 
-  <!-- Disqus -->
   <script>
     let showingEnglish = true;
 
     function toggleLanguage() {
       if (window.innerWidth > 600) return; // desktop unaffected
 
-      const fr = document.getElementById("poem-fr");
-      const en = document.getElementById("poem-en");
-      const reflFr = document.getElementById("reflection-fr");
-      const reflEn = document.getElementById("reflection-en");
-      const buttons = document.querySelectorAll(".lang-toggle");
-
-      if (showingEnglish) {
-        en.style.display = "none";
-        fr.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflEn.style.display = "none";
-          reflFr.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Read in English");
-      } else {
-        fr.style.display = "none";
-        en.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflFr.style.display = "none";
-          reflEn.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Lire en français");
-      }
-
       showingEnglish = !showingEnglish;
-    document.getElementById("poem-top").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.body.classList.toggle("show-fr", !showingEnglish);
 
-    function toggleReflection() {
-      const r = document.getElementById('reflection');
+      document.querySelectorAll(".lang-toggle").forEach(btn => {
+        btn.textContent = showingEnglish ? "Lire en français" : "Read in English";
+      });
 
-      if (r.style.display === 'none' || r.style.display === '') {
-        r.style.display = 'flex';
-        if (window.innerWidth <= 600) {
-          if (showingEnglish) {
-            document.getElementById('reflection-fr').style.display = 'none';
-            document.getElementById('reflection-en').style.display = 'block';
-          } else {
-            document.getElementById('reflection-fr').style.display = 'block';
-            document.getElementById('reflection-en').style.display = 'none';
-          }
-        } else {
-          // desktop: show both
-          document.getElementById('reflection-fr').style.display = 'block';
-          document.getElementById('reflection-en').style.display = 'block';
-        }
-      } else {
-        r.style.display = 'none';
-      }
+      document.getElementById("reflections-top").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
-
-    window.addEventListener("load", () => {
-      if (window.innerWidth <= 600) {
-        document.getElementById("poem-fr").style.display = "none";
-        document.getElementById("poem-en").style.display = "block";
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-        showingEnglish = true;
-        document.querySelectorAll(".lang-toggle").forEach(btn => {
-          btn.textContent = "Lire en français";
-        });
-      } else {
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-      }
-    });
   </script>
-
-  </body>
+</body>
 </html>

@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dear-gerard</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Bree+Serif&display=swap" rel="stylesheet">
+
+  <style>
     body {
       font-family: 'Alegreya', serif;
       margin: 1rem;
@@ -16,7 +23,7 @@
       padding: 0 1rem;
     }
 
-    /* Poem columns wrapper (centered with nav offset) */
+    /* Two columns (centered with nav offset) */
     .columns-wrapper {
       display: flex;
       justify-content: center;
@@ -36,53 +43,18 @@
       margin-bottom: 0.5rem;
     }
 
-    .columns-wrapper p {
+    .columns-wrapper p.reflection-text {
+      text-align: justify;
       white-space: pre-wrap;
-    }
-
-    /* Reflection wrapper: fully centered, no nav offset */
-    .reflection-columns {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
-      margin-left: 0; 
-    }
-
-    .reflection-columns > div {
-      max-width: 400px;
-      flex: 1;
+      margin-top: 0;
     }
 
     .lieu-date {
       text-align: center;
       font-style: italic;
-      margin: 2rem 0;
+      margin: 2rem 0 2rem 175px; /* same nav offset as the columns */
     }
 
-    #reflection {
-      display: none;
-    }
-
-    #reflection p {
-      text-align: justify;
-      white-space: pre-wrap;
-    }
-
-    hr {
-      margin: 2rem 0 1rem;
-      border: 0;
-      border-top: 1px solid #ccc;
-    }
-
-    .comments-wrapper {
-      max-width: 700px;
-      margin: 2rem auto;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-    }
-
-  
     button {
       font-family: 'Alegreya', serif;
       background: #875626;
@@ -109,13 +81,15 @@
       transform: scale(1.02);
     }
 
-    /* Language toggle buttons - slightly more compact */
+    /* Mobile-only language toggle buttons */
     .lang-toggle {
       padding: 0.4rem 1.3rem;
       font-size: 0.9rem;
     }
+
     @media (max-width: 600px) {
-      .columns-wrapper {
+      .columns-wrapper,
+      .lieu-date {
         margin-left: 0;
       }
 
@@ -133,16 +107,16 @@
         border-radius: 18px;
       }
 
-      #poem-fr { display: none; }
-      #poem-en { display: block; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
+      /* English shown by default on mobile */
+      #col-fr { display: none; }
+      #col-en { display: block; }
+
+      body.show-fr #col-fr { display: block; }
+      body.show-fr #col-en { display: none; }
     }
 
     @media (min-width: 601px) {
       .lang-toggle { display: none; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
     }
   </style>
 </head>
@@ -153,72 +127,16 @@
     <!-- Mobile toggle button (top) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
 
-    <!-- Poems -->
-<div class="columns-wrapper" id="poem-top">
-      <div id="poem-fr">
+    <!-- Titles + Reflections -->
+    <div class="columns-wrapper" id="reflections-top">
+      <div id="col-fr">
         <p class="title">Cher Gérard</p>
-        <p>
-En Belgique, en France,
-à Paris, ou en Provence, 
-pendant de longues années
-nos rencontres furent inégalées.
-Maintes tables dressées,
-des heures bien heureuses passées
-nourrirent cette si belle amitié.
-
-Les souvenirs restent vifs :
-tes tuyaux au soleil,
-ton bricolage, tes appareils,
-ton potager verdissant,
-ton accueil réchauffant.
-
-Tu vas nous manquer,
-tu vas me manquer,
-tu manqueras surtout à Mia, Gérard…
-… ton sourire si charmant
-ton rire captivant 
-quand on buvait de la mousse
-Et tes manières toutes douces.
-
-Ce jour en août est marqueur
-et laisse un malaise pique-cœur,
-car t’es parti, Gérard, en paix,
-loin de nous, à jamais,
-mais jamais loin du cœur.        
-        </p>
+        <p class="reflection-text">Les images des moments passés ensemble placent ce poème, <em>Cher Gérard</em>, dans un registre abordable qui permet de faire le deuil, à distance, d’un ami proche. Le texte s’appuie sur des détails concrets de l’accueil chaleureux de Gérard pour nous faire apprécier le lien amical privilégié qu’il entretenait. Ainsi, plutôt que de s’attarder sur le chagrin, le poème se présente comme un texte élégiaque qui affronte en douceur des souvenirs ancrés fermement dans le tangible.</p>
       </div>
 
-      <div id="poem-en">
+      <div id="col-en">
         <p class="title">Dear Gérard</p>
-        <p>
-In Belgium, in France,
-in Paris, or in Provence,
-for many years
-our encounters were unparalleled.
-Happy hours spent,
-Around many a table laid,
-nurtured this beautiful friendship.
-
-The memories remain vivid:
-your pipes in the sun,
-your DIY, your gadgets,
-your green vegetable garden,
-your warm welcome.
-
-We will miss you,
-I’ll miss you,
-you will be especially missed by Mia, Gérard…
-… your smile so charming
-your captivating laugh
-when we drank beer
-And your sweet ways.
-
-This day in August is marker
-and leaves a stinging uneasiness,
-because you have departed, Gérard, in peace,
-away from us, forever,
-but never far from the heart.
-        </p>
+        <p class="reflection-text">The images of moments spent together place this poem, <em>Dear Gérard</em>, in an accessible register that allows the loss of a close friend to be grieved from afar. The text draws on concrete details of Gérard’s warm welcome to help us appreciate the close friendship he maintained. In so doing, rather than dwelling on grief, the poem casts itself as an elegy, softly recalling memories firmly anchored in the tangible.</p>
       </div>
     </div>
 
@@ -228,108 +146,29 @@ but never far from the heart.
       <p>le 25 août 2022 | 25 August 2022</p>
     </div>
 
-    <!-- Mobile toggle button (after poem & date) -->
+    <!-- Mobile toggle button (bottom) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
-
-    <!-- Reflection toggle -->
-    
-    <button onclick="toggleReflection()">Réflexions / Reflections</button>
-
-    <hr>
-
-    <!-- Reflections -->
-    <div id="reflection" class="reflection-columns">
-      <div id="reflection-fr">
-        <p>
-Les images des moments passés ensemble placent ce poème, <em>Cher Gérard</em>, dans un registre abordable qui permet de faire le deuil, à distance, d’un ami proche. Le texte s’appuie sur des détails concrets de l’accueil chaleureux de Gérard pour nous faire apprécier le lien amical privilégié qu’il entretenait. Ainsi, plutôt que de s’attarder sur le chagrin, le poème se présente comme un texte élégiaque qui affronte en douceur des souvenirs ancrés fermement dans le tangible.        </p>
-      </div>
-
-      <div id="reflection-en">
-        <p>
-The images of moments spent together place this poem, <em>Dear Gérard</em>, in an accessible register that allows the loss of a close friend to be grieved from afar. The text draws on concrete details of Gérard’s warm welcome to help us appreciate the close friendship he maintained. In so doing, rather than dwelling on grief, the poem casts itself as an elegy, softly recalling memories firmly anchored in the tangible.        </p>
-      </div>
-    </div>
 
   </div>
 
-  <!-- Disqus -->
   <script>
     let showingEnglish = true;
 
     function toggleLanguage() {
-      if (window.innerWidth > 600) return;
-
-      const fr = document.getElementById("poem-fr");
-      const en = document.getElementById("poem-en");
-      const reflFr = document.getElementById("reflection-fr");
-      const reflEn = document.getElementById("reflection-en");
-      const buttons = document.querySelectorAll(".lang-toggle");
-
-      if (showingEnglish) {
-        en.style.display = "none";
-        fr.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflEn.style.display = "none";
-          reflFr.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Read in English");
-      } else {
-        fr.style.display = "none";
-        en.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflFr.style.display = "none";
-          reflEn.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Lire en français");
-      }
+      if (window.innerWidth > 600) return; // desktop unaffected
 
       showingEnglish = !showingEnglish;
-    document.getElementById("poem-top").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.body.classList.toggle("show-fr", !showingEnglish);
 
-    function toggleReflection() {
-      const r = document.getElementById('reflection');
+      document.querySelectorAll(".lang-toggle").forEach(btn => {
+        btn.textContent = showingEnglish ? "Lire en français" : "Read in English";
+      });
 
-      if (r.style.display === 'none' || r.style.display === '') {
-        r.style.display = 'flex';
-        if (window.innerWidth <= 600) {
-          if (showingEnglish) {
-            document.getElementById('reflection-fr').style.display = 'none';
-            document.getElementById('reflection-en').style.display = 'block';
-          } else {
-            document.getElementById('reflection-fr').style.display = 'block';
-            document.getElementById('reflection-en').style.display = 'none';
-          }
-        } else {
-          document.getElementById('reflection-fr').style.display = 'block';
-          document.getElementById('reflection-en').style.display = 'block';
-        }
-      } else {
-        r.style.display = 'none';
-      }
+      document.getElementById("reflections-top").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
-
-    window.addEventListener("load", () => {
-      if (window.innerWidth <= 600) {
-        document.getElementById("poem-fr").style.display = "none";
-        document.getElementById("poem-en").style.display = "block";
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-        showingEnglish = true;
-        document.querySelectorAll(".lang-toggle").forEach(btn => {
-          btn.textContent = "Lire en français";
-        });
-      } else {
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-      }
-    });
   </script>
-
-  </body>
+</body>
 </html>

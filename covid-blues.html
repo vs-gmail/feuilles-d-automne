@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Bree+Serif&display=swap" rel="stylesheet">
 
-   <style>
+  <style>
     body {
       font-family: 'Alegreya', serif;
       margin: 1rem;
@@ -23,7 +23,7 @@
       padding: 0 1rem;
     }
 
-    /* Poem columns wrapper (centered with nav offset) */
+    /* Two columns (centered with nav offset) */
     .columns-wrapper {
       display: flex;
       justify-content: center;
@@ -43,54 +43,18 @@
       margin-bottom: 0.5rem;
     }
 
-    .columns-wrapper p {
+    .columns-wrapper p.reflection-text {
+      text-align: justify;
       white-space: pre-wrap;
-    }
-
-    /* Reflection wrapper: fully centered, no nav offset */
-    .reflection-columns {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-      flex-wrap: wrap;
-      margin-left: 0; 
-    }
-    .reflection-columns > div {
-      max-width: 400px;
-      flex: 1;
+      margin-top: 0;
     }
 
     .lieu-date {
       text-align: center;
       font-style: italic;
-      margin: 2rem 0;
+      margin: 2rem 0 2rem 175px; /* same nav offset as the columns */
     }
 
-    #reflection {
-      display: none; /* hidden by default */
-    }
-
-    #reflection p {
-      text-align: justify;
-      white-space: pre-wrap;
-    }
-
-    hr {
-      margin: 2rem 0 1rem;
-      border: 0;
-      border-top: 1px solid #ccc;
-    }
-
-    .comments-wrapper {
-      max-width: 700px;
-      margin: 2rem auto;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-    }
-
-    /* Mobile-only language toggle buttons */
-
-  
     button {
       font-family: 'Alegreya', serif;
       background: #875626;
@@ -117,13 +81,15 @@
       transform: scale(1.02);
     }
 
-    /* Language toggle buttons - slightly more compact */
+    /* Mobile-only language toggle buttons */
     .lang-toggle {
       padding: 0.4rem 1.3rem;
       font-size: 0.9rem;
     }
+
     @media (max-width: 600px) {
-      .columns-wrapper {
+      .columns-wrapper,
+      .lieu-date {
         margin-left: 0;
       }
 
@@ -141,16 +107,16 @@
         border-radius: 18px;
       }
 
-      #poem-fr { display: none; }
-      #poem-en { display: block; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
+      /* English shown by default on mobile */
+      #col-fr { display: none; }
+      #col-en { display: block; }
+
+      body.show-fr #col-fr { display: block; }
+      body.show-fr #col-en { display: none; }
     }
 
     @media (min-width: 601px) {
       .lang-toggle { display: none; }
-      #reflection { display: none; }
-      #reflection-fr, #reflection-en { display: none; }
     }
   </style>
 </head>
@@ -161,46 +127,16 @@
     <!-- Mobile toggle button (top) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
 
-    <!-- Poems -->
-<div class="columns-wrapper" id="poem-top">
-      <div id="poem-fr">
+    <!-- Titles + Reflections -->
+    <div class="columns-wrapper" id="reflections-top">
+      <div id="col-fr">
         <p class="title">Les blues du Covid</p>
-        <p>
-Les frissons qui s’installent
-La tête lourde
-Les douleurs dans les articulations
-Ne trompent pas.
-
-Reshme renifle mon souffle
-Trois fois par heure
-Et ne se couche plus contre moi
-Mais à quelques pas.
-
-La patience me porte
-Ou du moins je le crois
-Tandis que je dérive à travers la journée
-En attendant que le nuage covidien se dissipe.
-        </p>
+        <p class="reflection-text"><em>Les Blues du Covid</em> exprime l'épuisement physique et moral de la maladie à travers des images précises : « frissons », « tête lourde », « douleurs dans les articulations ». Alors que ces symptômes décrivent la bataille contre la maladie, la solitude est dissipée par Reshme, un animal de compagnie, dont le « reniflement » du souffle du malade — trois fois par heure —, témoigne non seulement de sa vigilance affectueuse, mais aussi d’une compréhension de cet acte tendre et persistant comme un soin qui rend la solitude moins pesante. S’accrocher à la patience permet de traverser la pénible journée, dans la lassitude du temps suspendu, avec l'espoir de la dissipation éventuelle du « nuage covidien ».</p>
       </div>
 
-      <div id="poem-en">
+      <div id="col-en">
         <p class="title">Covid Blues</p>
-        <p>
-The chills that set in 
-the heavy head
-the joint pain
-are all indicative
-
-Reshme sniffs my breath 
-three times an hour
-and lies not by my side
-but a few feet away
-
-Patience carries me through 
-or so I think 
-as I drift through the day
-waiting for the covid cloud to lift.
-        </p>
+        <p class="reflection-text"><em>Covid Blues</em> vividly portrays the physical and emotional toll of Covid through sensory details like “chills,” “heavy head,” and “joint pain.” While these symptoms frame a quiet struggle with illness, solitude is broken by Reshme, a beloved pet, whose careful "sniffing" of the patient's breath—three times an hour—demonstrates not only her affectionate vigilance, but also an understanding of this tender, persistent act as a form of care that softens the isolation. Only patience allows one to get through the difficult day, in the weariness of suspended time, with hope resting on the eventual lifting of the “covid cloud.”</p>
       </div>
     </div>
 
@@ -210,109 +146,29 @@ waiting for the covid cloud to lift.
       <p>le 09 novembre 2024 | 09 November 2024</p>
     </div>
 
-    <!-- Mobile toggle button (after poem & location/date) -->
+    <!-- Mobile toggle button (bottom) -->
     <button class="lang-toggle" onclick="toggleLanguage()">Lire en français</button>
-
-    <!-- Reflection toggle button -->
-    
-    <button onclick="toggleReflection()">Réflexions / Reflections</button>
-
-    <hr>
-
-    <!-- Reflections -->
-    <div id="reflection" class="reflection-columns">
-      <div id="reflection-fr">
-        <p>
-<em>Les Blues du Covid</em> exprime l'épuisement physique et moral de la maladie à travers des images précises : « frissons », « tête lourde », « douleurs dans les articulations ». Alors que ces symptômes décrivent la bataille contre la maladie, la solitude est dissipée par Reshme, un animal de compagnie, dont le « reniflement » du souffle du malade — trois fois par heure —, témoigne non seulement de sa vigilance affectueuse, mais aussi d’une compréhension de cet acte tendre et persistant comme un soin qui rend la solitude moins pesante. S’accrocher à la patience permet de traverser la pénible journée, dans la lassitude du temps suspendu, avec l'espoir de la dissipation éventuelle du « nuage covidien ».
-      </div>
-      <div id="reflection-en">
-        <p>
-<em>Covid Blues</em> vividly portrays the physical and emotional toll of Covid through sensory details like “chills,” “heavy head,” and “joint pain.” While these symptoms frame a quiet struggle with illness, solitude is broken by Reshme, a beloved pet, whose careful "sniffing" of the patient's breath—three times an hour—demonstrates not only her affectionate vigilance, but also an understanding of this tender, persistent act as a form of care that softens the isolation. Only patience allows one to get through the difficult day, in the weariness of suspended time, with hope resting on the eventual lifting of the “covid cloud.”
-      </p>
-      </div>
-    </div>
 
   </div>
 
-  <!-- Disqus -->
   <script>
     let showingEnglish = true;
 
     function toggleLanguage() {
       if (window.innerWidth > 600) return; // desktop unaffected
 
-      const fr = document.getElementById("poem-fr");
-      const en = document.getElementById("poem-en");
-      const reflFr = document.getElementById("reflection-fr");
-      const reflEn = document.getElementById("reflection-en");
-      const buttons = document.querySelectorAll(".lang-toggle");
-
-      if (showingEnglish) {
-        en.style.display = "none";
-        fr.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflEn.style.display = "none";
-          reflFr.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Read in English");
-      } else {
-        fr.style.display = "none";
-        en.style.display = "block";
-        if (document.getElementById('reflection').style.display === 'flex') {
-          reflFr.style.display = "none";
-          reflEn.style.display = "block";
-        }
-        buttons.forEach(btn => btn.textContent = "Lire en français");
-      }
-
       showingEnglish = !showingEnglish;
-    document.getElementById("poem-top").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.body.classList.toggle("show-fr", !showingEnglish);
 
-    function toggleReflection() {
-      const r = document.getElementById('reflection');
+      document.querySelectorAll(".lang-toggle").forEach(btn => {
+        btn.textContent = showingEnglish ? "Lire en français" : "Read in English";
+      });
 
-      if (r.style.display === 'none' || r.style.display === '') {
-        r.style.display = 'flex';
-        if (window.innerWidth <= 600) {
-          if (showingEnglish) {
-            document.getElementById('reflection-fr').style.display = 'none';
-            document.getElementById('reflection-en').style.display = 'block';
-          } else {
-            document.getElementById('reflection-fr').style.display = 'block';
-            document.getElementById('reflection-en').style.display = 'none';
-          }
-        } else {
-          // desktop: show both
-          document.getElementById('reflection-fr').style.display = 'block';
-          document.getElementById('reflection-en').style.display = 'block';
-        }
-      } else {
-        r.style.display = 'none';
-      }
+      document.getElementById("reflections-top").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
-
-    window.addEventListener("load", () => {
-      if (window.innerWidth <= 600) {
-        document.getElementById("poem-fr").style.display = "none";
-        document.getElementById("poem-en").style.display = "block";
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-        showingEnglish = true;
-        document.querySelectorAll(".lang-toggle").forEach(btn => {
-          btn.textContent = "Lire en français";
-        });
-      } else {
-        document.getElementById("reflection").style.display = "none";
-        document.getElementById("reflection-fr").style.display = "none";
-        document.getElementById("reflection-en").style.display = "none";
-      }
-    });
   </script>
-
-  </body>
+</body>
 </html>
